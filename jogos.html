@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Retrô - Jogos em HTML</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Tahoma", "Geneva", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #5A7EDC;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #000;
+        }
+
+        /* Janela Principal */
+        .window {
+            background-color: #ECE9D8;
+            border: 3px solid #0054E3;
+            border-top-left-radius: 7px;
+            border-top-right-radius: 7px;
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        /* Barra de título */
+        .title-bar {
+            background: linear-gradient(to bottom, #0058E6 0%, #0076FF 12%, #0054E3 100%);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .title-bar-controls button {
+            background: linear-gradient(to bottom, #E04313 0%, #E66139 100%);
+            border: 1px solid #7B1900;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .window-content {
+            padding: 20px;
+        }
+
+        /* Botão Voltar */
+        .btn-back {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(to bottom, #FFFFFF 0%, #F2F1E4 50%, #E2E1D4 100%);
+            border: 1px solid #003C74;
+            border-radius: 3px;
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: inset -1px -1px 1px #B5B2A1, inset 1px 1px 1px #FFF;
+            margin-bottom: 15px;
+        }
+
+        .btn-back:hover {
+            border-color: #FF9900;
+        }
+
+        /* --- BANNER ROTATIVO (SLIDESHOW) --- */
+        .banner-container {
+            border: 3px inset #FFF;
+            background-color: #000;
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .banner-slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            color: #FFF;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Cores temporárias para os banners enquanto você não põe as imagens */
+        .banner-1 { background-color: #990000; }
+        .banner-2 { background-color: #006600; }
+        .banner-3 { background-color: #000099; }
+
+        /* --- CATÁLOGO DE JOGOS (GRID) --- */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            background: #F1EFE2;
+            border: 2px inset #FFF;
+            padding: 20px;
+        }
+
+        /* Card do Jogo */
+        .game-card {
+            background: #ECE9D8;
+            border: 1px solid #919082;
+            padding: 8px;
+            text-align: center;
+            text-decoration: none;
+            color: #000;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        /* Efeito de Seleção clássico */
+        .game-card:hover {
+            border-color: #FF9900;
+            background-color: #FFF;
+            box-shadow: 0px 0px 5px #FF9900;
+        }
+
+        /* Miniatura do Jogo */
+        .game-thumb {
+            width: 100%;
+            height: 110px;
+            background-color: #C0C0C0;
+            border: 1px inset #FFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #003C74;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar">
+            <span>Internet Explorer - Salão de Jogos Flash (HTML)</span>
+            <div class="title-bar-controls">
+                <button onclick="window.history.back()">X</button>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <a href="index.html" class="btn-back">⬅ Voltar ao Hub</a>
+
+            <div class="banner-container">
+                <div class="banner-slide banner-1" style="display: flex;">
+                    [ BANNER 1: NOVO JOGO ADICIONADO! ]
+                </div>
+                <div class="banner-slide banner-2">
+                    [ BANNER 2: CLIQUE PARA JOGAR OS CLÁSSICOS ]
+                </div>
+                <div class="banner-slide banner-3">
+                    [ BANNER 3: ESPAÇO PARA SUA PROPAGANDA RETRÔ ]
+                </div>
+            </div>
+
+            <h2 style="font-size: 14px; color: #003C74; margin-bottom: 10px;">🎮 Selecione um Jogo para Iniciar:</h2>
+            
+            <div class="games-grid">
+                
+                <a href="jogo1.html" class="game-card">
+                    <div class="game-thumb">[ MIni](Jogo 1)</div>
+                    <div class="game-title">Jogo da Velha</div>
+                </a>
+
+                <a href="jogo2.html" class="game-card">
+                    <div class="game-thumb">[ Mini ](Jogo 2)</div>
+                    <div class="game-title">Campo Minado</div>
+                </a>
+
+                <a href="jogo3.html" class="game-card">
+                    <div class="game-thumb">[ Mini ](Jogo 3)</div>
+                    <div class="game-title">Snake Game</div>
+                </a>
+
+                <a href="jogo4.html" class="game-card">
+                    <div class="game-thumb">[ Mini ](Jogo 4)</div>
+                    <div class="game-title">Flappy Bird</div>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        carousel();
+
+        function carousel() {
+            let i;
+            let x = document.getElementsByClassName("banner-slide");
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > x.length) {slideIndex = 1}    
+            x[slideIndex-1].style.display = "flex";  
+            setTimeout(carousel, 3000); // Muda de foto a cada 3 segundos (3000ms)
+        }
+    </script>
+
+</body>
+</html>

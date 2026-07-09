@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Gacha RPG</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e24;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            color: #ffb703;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #2a2a35;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .recursos {
+            display: flex;
+            justify-content: space-between;
+            background: #3a3a4a;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .recurso-item {
+            color: #fb8500;
+        }
+
+        .abas {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #219ebc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #023047;
+        }
+
+        .aba-conteudo {
+            display: none;
+            background: #333344;
+            padding: 20px;
+            border-radius: 5px;
+            min-height: 250px;
+        }
+
+        .aba-conteudo.ativa {
+            display: block;
+        }
+
+        /* Estilos do Gacha */
+        .gacha-btn {
+            background-color: #ffb703;
+            color: #023047;
+            font-size: 1.2em;
+        }
+        .gacha-btn:hover {
+            background-color: #fb8500;
+        }
+        .resultado-gacha {
+            margin-top: 15px;
+            padding: 10px;
+            background: #444455;
+            border-left: 5px solid #ffb703;
+            border-radius: 3px;
+        }
+
+        /* Estilos da Equipe */
+        .lista-personagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        .card-personagem {
+            background: #444455;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #555;
+        }
+        .raridade-SSR { color: #ff4d4d; font-weight: bold; }
+        .raridade-SR { color: #aa4dff; font-weight: bold; }
+        .raridade-R { color: #4da6ff; font-weight: bold; }
+
+        /* Estilos do Combate */
+        .combate-box {
+            text-align: center;
+        }
+        .log-combate {
+            background: #111;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+            text-align: left;
+            margin-top: 15px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚔️ Mini Gacha RPG ⚔️</h1>
+    
+    <div class="container">
+        <div class="recursos">
+            <div>Gemas: <span id="gemas" class="recurso-item">1000</span> 💎</div>
+            <div>Ouro: <span id="ouro" class="recurso-item">0</span> 🪙</div>
+        </div>
+
+        <div class="abas">
+            <button onclick="mudarAba('combate')">Combate</button>
+            <button onclick="mudarAba('equipe')">Sua Equipe</button>
+            <button onclick="mudarAba('gacha')">Gacha (Invocação)</button>
+        </div>
+
+        <div id="aba-combate" class="aba-conteudo ativa">
+            <h2>Mundo 1-1: Floresta dos Monstros</h2>
+            <div class="combate-box">
+                <button onclick="iniciarCombate()">Iniciar Batalha</button>
+                <div id="log-combate" class="log-combate">Aguardando início da batalha...</div>
+            </div>
+        </div>
+
+        <div id="aba-equipe" class="aba-conteudo">
+            <h2>Seus Personagens</h2>
+            <div id="lista-personagens" class="lista-personagens">
+                </div>
+        </div>
+
+        <div id="aba-gacha" class="aba-conteudo">
+            <h2>Portal de Invocação</h2>
+            <p>Custo: 100 Gemas por invocação</p>
+            <button class="gacha-btn" onclick="invocarGacha()">Invocar 🔮</button>
+            <div id="resultado-gacha" class="resultado-gacha" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- ESTADO DO JOGO ---
+        let jogador = {
+            gemas: 1000,
+            ouro: 0,
+            personagens: [
+                { nome: "Guerreiro Inicial", raridade: "R", atk: 15, hp: 100 }
+            ]
+        };
+
+        // Banco de dados de personagens do Gacha
+        const poolGacha = [
+            { nome: "Dragão de Fogo", raridade: "SSR", chance: 0.05, atk: 50, hp: 300 },
+            { nome: "Maga do Tempo", raridade: "SR", chance: 0.20, atk: 30, hp: 150 },
+            { nome: "Cavaleiro Sagrado", raridade: "SR", chance: 0.20, atk: 25, hp: 180 },
+            { nome: "Arqueiro Verde", raridade: "R", chance: 0.55, atk: 18, hp: 90 }
+        ];
+
+        // --- SISTEMA DE INVOCAR (GACHA) ---
+        function invocarGacha() {
+            if (jogador.gemas < 100) {
+                alert("Gemas insuficientes!");
+                return;
+            }
+
+            jogador.gemas -= 100;
+            atualizarInterface();
+
+            // Lógica de probabilidade (RNG)
+            let rand = Math.random();
+            let acumulado = 0;
+            let personagemSorteado = poolGacha[poolGacha.length - 1]; // Padrão se falhar
+
+            for (let p of poolGacha) {
+                acumulado += p.chance;
+                if (rand <= acumulado) {
+                    personagemSorteado = p;
+                    break;
+                }
+            }
+
+            // Adiciona cópia do personagem ao jogador
+            jogador.personagens.push({ ...personagemSorteado });
+
+            // Mostrar resultado na tela
+            let boxResultado = document.getElementById("resultado-gacha");
+            boxResultado.style.display = "block";
+            boxResultado.innerHTML = `Você invocou: <span class="raridade-${personagemSorteado.raridade}">[${personagemSorteado.raridade}] ${personagemSorteado.nome}</span> (ATK: ${personagemSorteado.atk} / HP: ${personagemSorteado.hp})`;
+
+            atualizarListaEquipe();
+        }
+
+        // --- SISTEMA DE COMBATE (RPG) ---
+        function iniciarCombate() {
+            let log = document.getElementById("log-combate");
+            log.innerHTML = "⚔️ Batalha Iniciada!<br>";
+
+            // Pegamos o melhor personagem para lutar (baseado em ATK)
+            let heroi = jogador.personagens.reduce((max, p) => p.atk > max.atk ? p : max, jogador.personagens[0]);
+            let heroiHP = heroi.hp;
+
+            // Criamos um monstro aleatório
+            let monstro = { nome: "Slime Mutante", hp: 120, atk: 12 };
+            
+            log.innerHTML += `Seu herói <strong>${heroi.nome}</strong> enfrenta <strong>${monstro.nome}</strong>!<br><br>`;
+
+            // Loop do Combate em Turnos
+            let turno = 1;
+            let intervalo = setInterval(() => {
+                if (heroiHP <= 0 || monstro.hp <= 0) {
+                    clearInterval(intervalo);
+                    finalizarCombate(heroiHP, monstro.hp, log);
+                    return;
+                }
+
+                log.innerHTML += `<strong>Turno ${turno}:</strong><br>`;
+                
+                // Turno do Herói
+                monstro.hp -= heroi.atk;
+                log.innerHTML += `💥 ${heroi.nome} causou ${heroi.atk} de dano no ${monstro.nome}. (HP do Monstro: ${Math.max(0, monstro.hp)})<br>`;
+
+                if (monstro.hp > 0) {
+                    // Turno do Monstro
+                    heroiHP -= monstro.atk;
+                    log.innerHTML += `👹 ${monstro.nome} contra-atacou causando ${monstro.atk} de dano. (Seu HP: ${Math.max(0, heroiHP)})<br>`;
+                }
+
+                log.innerHTML += "<br>";
+                log.scrollTop = log.scrollHeight; // Rola o scroll para baixo
+                turno++;
+            }, 800); // Acontece a cada 0.8 segundos
+        }
+
+        function finalizarCombate(heroiHP, monstrohp, log) {
+            if (monstrohp <= 0) {
+                let gemasGanhas = Math.floor(Math.random() * 40) + 20;
+                let ouroGanho = Math.floor(Math.random() * 100) + 50;
+                jogador.gemas += gemasGanhas;
+                jogador.ouro += ouroGanho;
+                log.innerHTML += `<span style="color: #00ff00;">🎉 VITÓRIA! Você derrotou o monstro!<br>Recompensas: +${gemasGanhas} Gemas 💎 e +${ouroGanho} Ouro 🪙</span>`;
+            } else {
+                log.innerHTML += `<span style="color: #ff4d4d;">💀 DERROTA! Seus personagens precisam ficar mais fortes.</span>`;
+            }
+            atualizarInterface();
+        }
+
+        // --- SISTEMA DE INTERFACE (UI) ---
+        function mudarAba(nomeAba) {
+            document.querySelectorAll('.aba-conteudo').forEach(aba => aba.classList.remove('ativa'));
+            document.getElementById(`aba-${nomeAba}`).classList.add('ativa');
+        }
+
+        function actualizarInterface() {
+            document.getElementById("gemas").innerText = jogador.gemas;
+            document.getElementById("ouro").innerText = jogador.ouro;
+        }
+
+        function atualizarListaEquipe() {
+            let lista = document.getElementById("lista-personagens");
+            lista.innerHTML = "";
+            jogador.personagens.forEach(p => {
+                lista.innerHTML += `
+                    <div class="card-personagem">
+                        <div class="raridade-${p.raridade}">${p.raridade}</div>
+                        <strong>${p.nome}</strong><br>
+                        ⚔️ ATK: ${p.atk}<br>
+                        ❤️ HP: ${p.hp}
+                    </div>
+                `;
+            });
+        }
+
+        // Inicialização
+        atualizarInterface();
+        atualizarListaEquipe();
+    </script>
+</body>
+</html>

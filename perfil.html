@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário - Windows XP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Tahoma", "Geneva", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #5A7EDC;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #000;
+        }
+
+        /* Janela Principal */
+        .window {
+            background-color: #ECE9D8;
+            border: 3px solid #0054E3;
+            border-top-left-radius: 7px;
+            border-top-right-radius: 7px;
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 750px;
+        }
+
+        /* Barra de título */
+        .title-bar {
+            background: linear-gradient(to bottom, #0058E6 0%, #0076FF 12%, #0054E3 100%);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .title-bar-controls button {
+            background: linear-gradient(to bottom, #E04313 0%, #E66139 100%);
+            border: 1px solid #7B1900;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .window-content {
+            padding: 20px;
+        }
+
+        /* Botão Voltar */
+        .btn-back {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(to bottom, #FFFFFF 0%, #F2F1E4 50%, #E2E1D4 100%);
+            border: 1px solid #003C74;
+            border-radius: 3px;
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: inset -1px -1px 1px #B5B2A1, inset 1px 1px 1px #FFF;
+            margin-bottom: 15px;
+        }
+
+        .btn-back:hover {
+            border-color: #FF9900;
+        }
+
+        /* Texto Animado Clássico (Marquee) */
+        .retro-marquee {
+            background-color: #000;
+            color: #00FF00; /* Verde Matrix */
+            font-family: 'Courier New', monospace;
+            padding: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 2px inset #FFF;
+        }
+
+        /* Layout em Duas Colunas: Perfil + Blocos */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+        }
+
+        /* Coluna da Esquerda: Foto e Status */
+        .sidebar-profile {
+            text-align: center;
+        }
+
+        .avatar-box {
+            background: white;
+            border: 2px inset #FFF;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 160px;
+            background-color: #C0C0C0;
+            border: 1px solid #808080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Status de Conexão MSN */
+        .msn-status {
+            font-size: 11px;
+            background: #FFF;
+            border: 1px solid #919082;
+            padding: 5px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .status-icon {
+            color: #339933;
+            font-weight: bold;
+        }
+
+        /* Coluna da Direita: Caixas de Conteúdo Personalizáveis */
+        .content-boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .custom-box {
+            border: 2px inset #FFF;
+            background-color: #F1EFE2;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .box-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #003C74;
+            margin-bottom: 8px;
+            border-bottom: 1px dotted #919082;
+            padding-bottom: 3px;
+        }
+
+        p, ul {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        /* Área de GIFs Animados Nostálgicos */
+        .gif-zone {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            background: #FFF;
+            padding: 10px;
+            border: 1px inset #808080;
+        }
+
+        .gif-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #E0E0E0;
+            border: 1px dashed #666;
+            font-size: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* EASTER EGGS (Escondidos ou Interativos) */
+        .easter-egg-btn {
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 11px;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 10px;
+        }
+
+        .secret-message {
+            display: none;
+            background: #FFF8D4;
+            border: 1px solid #CC9900;
+            padding: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #553300;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar">
+            <span>Windows Media Player? Não, meu Perfil! v1.0</span>
+            <div class="title-bar-controls">
+                <button onclick="window.history.back()">X</button>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <a href="index.html" class="btn-back">⬅ Voltar ao Hub</a>
+
+            <marquee class="retro-marquee" scrollamount="5">⚡ BEM-VINDO AO MEU ESPAÇO PESSOAL! • ATUALIZADO HOJE • DEIXE SEU SCRAP NO MEU BLOG! ⚡</marquee>
+
+            <div class="profile-container">
+                
+                <div class="sidebar-profile">
+                    <div class="avatar-box">
+                        <div class="avatar-placeholder">[Sua Foto Aqui]</div>
+                    </div>
+                    <div class="msn-status">
+                        <span class="status-icon">●</span> Disponível (MSN)
+                    </div>
+                    
+                    <br>
+                    <button class="easter-egg-btn" onclick="toggleSecret()">Não clique aqui...</button>
+                    <div id="secret-box" class="secret-message">
+                        🎉 Você achou o Easter Egg número 1! "All your base are belong to us." 👾
+                    </div>
+                </div>
+
+                <div class="content-boxes">
+                    
+                    <div class="custom-box">
+                        <div class="box-title">👤 Quem Sou Eu</div>
+                        <p>Olá! Sou estudante, entusiasta da tecnologia e fã da estética retrô da internet. Gosto de programar em HTML, jogar jogos clássicos e colecionar coisas dos anos 2000.</p>
+                    </div>
+
+                    <div class="custom-box">
+                        <div class="box-title">🎧 Meus Interesses</div>
+                        <ul>
+                            <li><strong>Ouvindo agora:</strong> Uma playlist de Synthwave / Rock anos 2000</li>
+                            <li><strong>Hobbies:</strong> Codar layouts antigos, pixel art e videogames</li>
+                            <li><strong>Navegador Favorito:</strong> Netscape (brincadeira, é o Chrome/Firefox!)</li>
+                        </ul>
+                    </div>
+
+                    <div class="custom-box">
+                        <div class="box-title">✨ GIF Corner & Selos</div>
+                        <p style="font-size: 11px; color: #666; margin-bottom: 5px;">(Troque os blocos abaixo pelas tags de GIFs reais, como aquelas estrelas brilhantes ou emoticons giratórios)</p>
+                        
+                        <div class="gif-zone">
+                            <div class="gif-placeholder">[GIF Giratório]</div>
+                            <div class="gif-placeholder">[Selo IE]</div>
+                            <div class="gif-placeholder">[Glitter]</div>
+                            <div class="gif-placeholder">[Boneco Dançando]</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleSecret() {
+            var x = document.getElementById("secret-box");
+            if (x.style.display === "block") {
+                x.style.display = "none";
+            } else {
+                x.style.display = "block";
+                alert("💻 Alerta do Sistema: Mensagem secreta desbloqueada!");
+            }
+        }
+    </script>
+
+</body>
+</html>

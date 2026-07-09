@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Unidade Polo/title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Tahoma", "Geneva", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #5A7EDC; /* Azul padrão do XP */
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #000;
+        }
+
+        /* Janela Principal do Estilo Windows XP */
+        .window {
+            background-color: #ECE9D8;
+            border: 3px solid #0054E3;
+            border-top-left-radius: 7px;
+            border-top-right-radius: 7px;
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Barra de título azul */
+        .title-bar {
+            background: linear-gradient(to bottom, #0058E6 0%, #0076FF 12%, #0054E3 100%);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .title-bar-controls button {
+            background: linear-gradient(to bottom, #E04313 0%, #E66139 100%);
+            border: 1px solid #7B1900;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            box-shadow: inset 1px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        /* Menu de Navegação Superior Clássico */
+        .menu-bar {
+            background-color: #ECE9D8;
+            border-bottom: 1px solid #919082;
+            padding: 4px 10px;
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .menu-bar span {
+            cursor: pointer;
+            padding: 2px 5px;
+        }
+
+        .menu-bar span:hover {
+            background-color: #316AC5;
+            color: white;
+        }
+
+        /* Conteúdo da janela */
+        .window-content {
+            padding: 20px;
+        }
+
+        /* Caixa de seção estilo Windows XP Group Box */
+        .section-box {
+            border: 2px inset #FFF;
+            background-color: #F1EFE2;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #003C74;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Grid para a lista de Cursos */
+        .courses-list {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        .courses-list li {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%230054E3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: left center;
+        }
+
+        /* Galeria de Fotos Simulada */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .photo-card {
+            background: white;
+            border: 1px solid #919082;
+            padding: 8px;
+            text-align: center;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 120px;
+            background-color: #D6D3CE;
+            border: 1px inset #FFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            color: #666;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .photo-caption {
+            font-size: 11px;
+            margin-top: 6px;
+            color: #444;
+        }
+
+        /* Rodapé de Informações / Contato */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-item {
+            font-size: 13px;
+        }
+
+        .info-item strong {
+            color: #003C74;
+        }
+
+        /* Botão Voltar */
+        .btn-back {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(to bottom, #FFFFFF 0%, #F2F1E4 50%, #E2E1D4 100%);
+            border: 1px solid #003C74;
+            border-radius: 3px;
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: inset -1px -1px 1px #B5B2A1, inset 1px 1px 1px #FFF;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .btn-back:hover {
+            border-color: #FF9900;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar">
+            <span>Explorador da Escola - Apresentação Institucional</span>
+            <div class="title-bar-controls">
+                <button onclick="window.history.back()" title="Voltar">X</button>
+            </div>
+        </div>
+
+        <div class="menu-bar">
+            <span>Arquivo</span>
+            <span>Editar</span>
+            <span>Exibir</span>
+            <span>Favoritos</span>
+            <span>Ajuda</span>
+        </div>
+        
+        <div class="window-content">
+            
+            <a href="index.html" class="btn-back">⬅ Voltar para o Hub</a>
+
+            <div class="section-box">
+                <div class="section-title">📝 Sobre o Nosso Colégio</div>
+                <p>
+                    Bem-vindo à página oficial do nosso colégio! Há anos nossa instituição se dedica a transformar o futuro de jovens através de uma educação de excelência, unindo inovação, ética e forte preparação para os desafios do mercado de trabalho e da vida acadêmica. Aqui, o conhecimento ganha espaço.
+                </p>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">📚 Cursos e Níveis de Ensino</div>
+                <ul class="courses-list">
+                    <li><strong>Ensino Fundamental (Anos Finais):</strong> Foco no desenvolvimento de competências críticas e base sólida de aprendizado.</li>
+                    <li><strong>Ensino Médio:</strong> Preparação intensiva para o vestibular, ENEM e formação cidadã.</li>
+                    <li><strong>Cursos Técnicos:</strong> Formação profissionalizante nas áreas de Informática, Administração e Eletrônica, preparando o aluno diretamente para o mercado.</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">🖼 Galeria de Fotos (Estrutura)</div>
+                <div class="photo-gallery">
+                    <div class="photo-card">
+                        <div class="photo-placeholder">[ escola.png ]</div>
+                        <div class="photo-caption">Entrada Principal</div>
+                    </div>
+                    <div class="photo-card">
+                        <div class="photo-placeholder">[ Laboratório ]</div>
+                        <div class="photo-caption">Laboratório de Informática</div>
+                    </div>
+                    <div class="photo-card">
+                        <div class="photo-placeholder">[ Quadra ]</div>
+                        <div class="photo-caption">Quadra Poliesportiva</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">📞 Informações de Contato</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>📍 Endereço:</strong><br>
+                         R. Pavão, 831 - Centro, Arapongas - PR, 86700-215 Arapongas - PR
+                    </div>
+                    <div class="info-item">
+                        <strong>📱 Telefone / Secretaria:</strong><br>
+                        (43) 3274-4471<br>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
